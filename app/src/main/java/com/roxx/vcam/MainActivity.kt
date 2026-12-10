@@ -12,17 +12,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
-import com.roxx.vcam.ui.theme.ROXXTheme
 
 class MainActivity : AppCompatActivity() {
-    private var videoUri by mutableStateOf<Uri?>(null)
     private var keyInput by mutableStateOf("")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        
         setContentView(ComposeView(this).apply {
             setContent {
-                ROXXTheme {
+                MaterialTheme {
                     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                         MainScreen()
                     }
@@ -39,6 +38,7 @@ class MainActivity : AppCompatActivity() {
             verticalArrangement = Arrangement.Center
         ) {
             Text("ROXX VCam", style = MaterialTheme.typography.headlineLarge)
+            Text("Developer: ROXX", style = MaterialTheme.typography.bodyLarge)
             Spacer(modifier = Modifier.height(32.dp))
 
             if (!LicenseManager.isPremium(this@MainActivity)) {
@@ -66,8 +66,9 @@ class MainActivity : AppCompatActivity() {
                     Text("Select Video")
                 }
                 Spacer(modifier = Modifier.height(16.dp))
-                Switch(checked = false, onCheckedChange = { /* Toggle VCam state */ })
-                Text("Toggle Virtual Camera")
+                Button(onClick = { /* Toggle VCam */ }) {
+                    Text("Toggle Virtual Camera")
+                }
             }
         }
     }
